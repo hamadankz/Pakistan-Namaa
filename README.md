@@ -1,57 +1,36 @@
-﻿# The Pakistan Naama
+# The Pakistan Naama
 
-The website for The Pakistan Naama, built with Next.js. It's laid out like a newspaper site, with a front page, section pages, story pages, a photo essay, an Entertainment page, the page-turning issue and the team page.
+Website for The Pakistan Naama, POL 268 Group 1. Node.js backend, JSON content, a Newsroom editor.
 
-Fonts: Playfair Display for the masthead and headlines, Source Serif 4 for reading, Inter for menus and labels, and Noto Nastaliq Urdu for Urdu.
+## Files
+
+| Path                        | What it is                                                     |
+|------------------------------|------------------------------------------------------------------|
+| `public/index.html`           | Issue 01: Fall Edition                                           |
+| `public/issue-02.html`        | Issue 02: a research feature on coffee shop culture              |
+| `public/admin.html`           | The Newsroom: log in, pick an issue, write and publish           |
+| `public/content.json`         | Issue 01's articles, team, playlist and puzzles                  |
+| `public/content-2.json`       | Issue 02's content                                                |
+| `public/images/`               | Photos and logo                                                  |
+| `api/content.js`               | The backend: reads/saves content for whichever issue is asked for |
+| `server.js`                     | Runs the site and backend on your computer                        |
 
 ## Run it
 
-```bash
-npm install
-npm run dev      # http://localhost:3000, reloads as you edit
-npm run build    # writes the finished website to /out
-npm start        # serves /out to check the build
+```
+npm run dev
 ```
 
-`npm run build` makes a plain static site in `out/`.
+- Issue 01: http://localhost:3000
+- Issue 02: http://localhost:3000/issue-02.html
+- Newsroom: http://localhost:3000/admin — password `naama-local`
 
-## Deploy (GitHub Pages)
+Edit in the Newsroom, click **Save & publish**. On your computer this writes straight to the matching `content.json`/`content-2.json`.
 
-The site deploys itself from GitHub: `.github/workflows/deploy.yml` builds it and publishes it to GitHub Pages every time `main` is pushed. It goes live at **https://hamadankz.github.io/Pakistan-Namaa/**.
+## Deploy to Vercel
 
-One-time setup, done by the repo owner (hamadankz):
+1. Push this folder to GitHub, then import it at vercel.com -> Add New -> Project.
+2. In Settings -> Environment Variables, add `ADMIN_PASSWORD`.
+3. To let editors save on the live site too, connect the free **Upstash Redis** database from Vercel's Storage/Marketplace page, then redeploy.
 
-1. In the repo, go to **Settings → Pages**, and under **Build and deployment → Source**, choose **GitHub Actions**.
-2. To let a teammate push updates, go to **Settings → Collaborators → Add people** and give them the **Write** role.
-
-After that, every push to `main` redeploys the site within a couple of minutes (watch the **Actions** tab). The workflow sets the `/Pakistan-Namaa` path automatically from the repo name. For a custom domain, add it under Settings → Pages and set `NEXT_PUBLIC_BASE_PATH` to an empty string in the workflow.
-
-## Edit the content
-
-All of the issue's text is in **`content/issue.ts`** (the photo essay is in `content/photos.ts`): the intro, the editor's note, every article, the entertainment section and the team. Inside a paragraph:
-
-- `*italic*` and `**bold**`
-- `> ` at the start of a paragraph makes a quote block
-- `{ type: "pull", text: "…" }` repeats a line from the article as a large pull quote
-- Playlist songs play Apple's official 30-second previews (`preview` in `content/issue.ts`); "Full song" opens Apple Music
-- `facts: { … }` on an article shows a panel of headline figures and progress bars (used by the rabies story, which has no photos)
-
-## Photos
-
-Photos live in `public/images/`. If a story's photo file is missing, its card just shows text. Add the file and rebuild, and the photo appears.
-
-| File | Where it appears |
-|---|---|
-| `logo.png` | Top of every page, above the name (add the final logo here) |
-| `artisan-coffee.jpg`, `coffee-bar.jpg`, `cafe-table.jpg`, `brown-cafe.jpg` | Main story (from the team's Drive photos) |
-| `gallery/*.jpg` (and `gallery/thumbs/`) | The Photos page, *Lahore's Third Spaces*. Captions and order are in `content/photos.ts` |
-| `thumbs/*.jpg` | Small copies used on cards |
-| `column/tweet-1.jpg` … `tweet-5.jpg` | Defence minister column screenshots |
-| `entertainment/autumn-soundtrack.jpg`, `entertainment/political-cartoon.png` | Entertainment page |
-
-## Layout
-
-- `app/`: the pages (home, `stories/[slug]`, `section/[slug]`, `photos`, `entertainment`, `issue`, `editors-note`, `team`) and `globals.css`, the stylesheet
-- `components/`: masthead, the top bar menu (with the phone menu), fact panel, story cards, photo gallery and viewer, the issue book, word search, crossword, sudoku, search
-- `lib/content.ts`: groups the articles into sections and works out read times and excerpts
-- `legacy/index.html`: the previous single-page version of the site, kept for reference
+Without the database, the live Newsroom can still log in and preview; saving shows a message to edit locally and push instead.

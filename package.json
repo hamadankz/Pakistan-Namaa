@@ -1,22 +1,11 @@
 {
-  "name": "pakistan-naama",
-  "version": "1.0.0",
+  "name": "the-pakistan-naama",
+  "version": "2.0.0",
   "private": true,
+  "description": "The Pakistan Naama website, POL 268 Group 1",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "dev": "node server.js",
+    "start": "node server.js"
   },
-  "dependencies": {
-    "next": "16.3.8",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
-  },
-  "devDependencies": {
-    "@types/node": "22.15.30",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3",
-    "typescript": "5.9.3"
-  }
+  "engines": { "node": ">=18" }
 }
